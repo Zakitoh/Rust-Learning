@@ -20,7 +20,7 @@ fn dividir(x: f64, y:f64) -> f64 {
     return x/y;
 }
 
-fn multiplicar(x: f64, y:f64) -> f64 {
+fn multiplicar(x: f64, y:f64) -> f64 { // o -> representa que a funcao ao ser executada da um valor daquele tipo de dado especificado, nesse caso -> f64, a funcao retorna um f64
     return x*y;
 }
 
@@ -54,7 +54,7 @@ fn main() {
 
     let resultado: f64;
 
-    resultado = if resposta == 1 {
+    resultado = if resposta == 1 { // resultado e imutavel porem como na sua criacao nao recebeu nenhum valor ele pode receber seu valor depois em outro momento
         soma(num1,num2)
     } else if resposta == 2 {
         subtrair(num1, num2)

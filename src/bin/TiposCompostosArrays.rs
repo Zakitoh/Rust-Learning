@@ -10,6 +10,7 @@ fn main() {
             println!("Nenhum Cupom");
         }
     }
+    println!("{}", dias_semana[2]); // arrays utilizam [] para caso queira printar um item especifico do array
 }
 // iter transforma esse array em um fluxo para o laço for conseguir ler item por item. 
 // enumerate se conecta logo depois do .iter(). Ele pega cada item que está vindo e coloca um contador automático junto com ele, formando um par (chamado de tupla em Rust).
