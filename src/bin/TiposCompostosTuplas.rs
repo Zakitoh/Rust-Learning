@@ -8,4 +8,6 @@ fn main() {
     println!("Fileira_Nome_Status: {:?}", fileira_nome_status);
     println!("Fileira_Nome_Status checando dado por dado: {} , {}", fileira_nome_status.0, fileira_nome_status.1); // para ficar sem as "" acesse o item diretamente pelo indice
     println!("Idade: {}", idade);
+
+    println!("Tupla vazia: {:?}", ()); // uma tupla vazia e chamada de unit, representa um valor vazio
 }
