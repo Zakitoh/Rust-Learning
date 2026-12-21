@@ -1,0 +1,15 @@
+
+fn main() {
+    let dias_semana: [&str; 7] = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sab", "Dom"];
+    for (numero, dia) in dias_semana.iter().enumerate() { 
+        let numero_dia = numero + 1;           
+        println!("Dia {} {}", numero_dia, dia);
+        if numero_dia == 7 {
+            println!("Cupom liberado!");
+        } else {
+            println!("Nenhum Cupom");
+        }
+    }
+}
+// iter transforma esse array em um fluxo para o laço for conseguir ler item por item. 
+// enumerate se conecta logo depois do .iter(). Ele pega cada item que está vindo e coloca um contador automático junto com ele, formando um par (chamado de tupla em Rust).
