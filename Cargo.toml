@@ -8,3 +8,7 @@ edition = "2024"
 [[bin]]
 name = "MiniCalculadora"
 path = "projetos/MiniCalculadora.rs"
+
+[[bin]]
+name = "ProjetoCruzamentoAutomatico"
+path = "projetos/ProjetoCruzamentoAutomatico.rs"

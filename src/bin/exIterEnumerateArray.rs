@@ -18,7 +18,7 @@ fn main() {
 
     println!("\n Utilizando range dados especificos");
 
-    for (mut numero, id) in ids.iter().enumerate() {
+    for (mut numero, id) in ids.iter().enumerate() { // enumerate precisa do iter para iter criar um fluxo assim o enumerate conseguir contar cada elemento do fluxo
         numero += 1;
         if numero == 3 {
             println!("Id: {id}");

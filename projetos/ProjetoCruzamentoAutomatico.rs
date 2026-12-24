@@ -126,7 +126,7 @@ fn simula_carros(via_carro1: char, acel_carro1: f64, via_carro2: char, acel_carr
             vel_atual2 = vel_max2;
         }
 
-        println!("Carro1 {} na posição {} {}, velocidade {}. aceleração {}",
+        println!("Carro2 {} na posição {} {}, velocidade {}. aceleração {}",
             chassi2, via2, pos_atual2, vel_atual2, acel_atual2);
 
         // Detecta colisao na via H
@@ -153,25 +153,24 @@ fn simula_carros(via_carro1: char, acel_carro1: f64, via_carro2: char, acel_carr
 
         // Detecta colisao no cruzamento
         if via1 != via2 {
-            if dentro_cruzamento(pos_atual1, comprimento1, via1) &&
-                dentro_cruzamento(pos_atual2, comprimento2, via2) {
-                    if pos_atual1 > pos_atual2 {
-                        println!("O carro2 atingiu a traseira do carro1");
-                        } else { println!("O carro1 atingiu a traseira do carro2")}
-                    println!("Colisão dentro do cruzamento");
-                    return true;
-                }
+            if dentro_cruzamento(pos_atual1, comprimento1, via1)
+                && dentro_cruzamento(pos_atual2, comprimento2, via2)
+            {
+                println!("Colisão lateral dentro do cruzamento");
+                return true;
+            }
         }
+
 
         // Verifica se o carro 1 saiu do sistema
-        if pos_atual1 > comprimento1 + if via1 == 'H' { VIAV_LARGURA + _VIAV_MARGEM} else { VIAH_LARGURA + _VIAV_MARGEM} {
+        if pos_atual1 > comprimento1 + if via1 == 'H' { VIAV_LARGURA + _VIAV_MARGEM } else { VIAH_LARGURA + _VIAH_MARGEM } {
             break;
         }
 
-        // Verifica se o carro2 saiu do sistema
-        if pos_atual2 > comprimento2 + if via2 == 'H' { VIAV_LARGURA + _VIAV_MARGEM} else { VIAH_LARGURA + _VIAV_MARGEM} {
+        if pos_atual2 > comprimento2 + if via2 == 'H' { VIAV_LARGURA + _VIAV_MARGEM } else { VIAH_LARGURA + _VIAH_MARGEM } {
             break;
         }
+
     }
 
     return false;
@@ -183,9 +182,14 @@ fn colisao_longitudinal(posicao_frente:f64, comprimento:f64, posicao_atras:f64) 
     return posicao_frente - comprimento <= posicao_atras;
 }
 
-fn dentro_cruzamento(posicao:f64, comprimento:f64, via:char) -> bool {
-    return posicao > 0.0 &&
-        posicao <= comprimento + if via == 'H' {VIAV_LARGURA + _VIAV_MARGEM} else {VIAH_LARGURA + _VIAH_MARGEM};
+fn dentro_cruzamento(posicao: f64, comprimento: f64, via: char) -> bool {
+    let largura_cruzamento = if via == 'H' {
+        VIAV_LARGURA
+    } else {
+        VIAH_LARGURA
+    };
+
+    posicao > 0.0 && posicao <= comprimento + largura_cruzamento
 }
 
 fn main() {
@@ -213,8 +217,6 @@ fn main() {
             aceleracao_carro1 = ACELERACAO_MAXIMA;
         } else if aceleracao_carro1 < 0.0 {
             aceleracao_carro1 = 0.0
-        } else {
-            aceleracao_carro1 = aceleracao_carro1.round();
         }
 
     entrada.clear();
@@ -240,10 +242,10 @@ fn main() {
             aceleracao_carro2 = ACELERACAO_MAXIMA;
         } else if aceleracao_carro2 < 0.0 {
             aceleracao_carro2 = 0.0;
-        } else {
-            aceleracao_carro2 = aceleracao_carro2.round();
         }
     
     simula_carros(viacarro1, aceleracao_carro1, viacarro2,aceleracao_carro2);
-    println!("Fim da simulação");
+    let houve_colisao = simula_carros(viacarro1, aceleracao_carro1, viacarro2, aceleracao_carro2);
+    println!("Fim da simulação. Houve colisão? {houve_colisao}");
+    
 }
